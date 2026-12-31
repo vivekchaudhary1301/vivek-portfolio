@@ -1,17 +1,16 @@
-# Vivek Kumar Chaudhary — Portfolio
+# Vivek Portfolio — Hybrid Light Theme
 
-A responsive, professional-light, one-page developer portfolio.
+A responsive static portfolio website (HTML, CSS, JavaScript).
 
-## Preview locally
-1. Extract the ZIP.
-2. Open `index.html` in a browser.
+## Run locally
+Open `index.html` in a browser.
 
-## Before publishing
-Replace:
-- `YOUR_EMAIL@example.com` with your real email.
-- LinkedIn and GitHub placeholder URLs with your profiles.
-- Add your resume PDF and update the Resume section if you want a download button.
-- Confirm project descriptions and add screenshots/live links where available.
+## Publish with GitHub Pages
+1. Upload `index.html`, `styles.css`, `script.js`, and `README.md` to the root of your `vivek-portfolio` repository.
+2. Open repository Settings → Pages.
+3. Under Build and deployment, choose `Deploy from a branch`.
+4. Select branch `main` and folder `/ (root)`, then Save.
+5. Your site should publish at `https://vivekchaudhary1301.github.io/vivek-portfolio/`.
 
-## Deploy
-You can deploy this static site to Netlify by dragging the extracted folder into Netlify Drop, or connect the folder's GitHub repository.
+## Before sharing
+Add your LinkedIn and GitHub profile links, verify project descriptions, and add a resume PDF if you want a download button. The email address currently shown is `vkchaudhary0@gmail.com`.

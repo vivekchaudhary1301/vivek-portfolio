@@ -1,133 +1,531 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="dark scroll-smooth">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="description" content="Vivek Kumar Chaudhary — Android and React Native Mobile Application Developer." />
-  <title>Vivek Kumar Chaudhary | Mobile Application Developer</title>
+  <title>Vivek Kumar Chaudhary | React Native & Android Developer</title>
+  <meta name="description" content="Portfolio of Vivek Kumar Chaudhary - React Native & Android (Java / Kotlin) Mobile Application Developer with 7+ years of experience." />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            brand: {
+              cyan: '#06b6d4',
+              emerald: '#10b981',
+              indigo: '#6366f1'
+            }
+          }
+        }
+      }
+    }
+  </script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    body { font-family: 'Inter', sans-serif; }
+    .glass {
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+    }
+  </style>
 </head>
-<body>
-  <header class="site-header">
-    <nav class="nav container" aria-label="Main navigation">
-      <a class="brand" href="#home">Vivek<span>.</span></a>
-      <button class="menu-toggle" aria-label="Toggle navigation" aria-expanded="false">☰</button>
-      <div class="nav-links">
-        <a href="#about">About</a><a href="#skills">Skills</a><a href="#projects">Projects</a>
-        <a href="#experience">Experience</a><a class="nav-cta" href="#contact">Let's talk <span>↗</span></a>
+<body class="bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100 transition-colors duration-300">
+
+  <!-- Navbar -->
+  <header class="sticky top-0 z-50 glass bg-white/80 dark:bg-slate-950/80 border-b border-slate-200 dark:border-slate-800">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+      <a href="#home" class="text-xl font-extrabold tracking-tight bg-gradient-to-r from-cyan-500 to-emerald-500 bg-clip-text text-transparent">
+        VKC<span class="text-slate-900 dark:text-white">.dev</span>
+      </a>
+
+      <!-- Desktop Nav -->
+      <nav class="hidden md:flex items-center space-x-8 text-sm font-medium">
+        <a href="#about" class="hover:text-cyan-500 transition">About</a>
+        <a href="#skills" class="hover:text-cyan-500 transition">Skills</a>
+        <a href="#experience" class="hover:text-cyan-500 transition">Experience</a>
+        <a href="#projects" class="hover:text-cyan-500 transition">Projects</a>
+        <a href="#education" class="hover:text-cyan-500 transition">Education</a>
+        <a href="#contact" class="hover:text-cyan-500 transition">Contact</a>
+      </nav>
+
+      <div class="flex items-center gap-3">
+        <!-- Theme Toggle -->
+        <button id="themeToggle" aria-label="Toggle Dark Mode" class="p-2 rounded-lg bg-slate-200/70 dark:bg-slate-800 hover:bg-slate-300 dark:hover:bg-slate-700 transition">
+          <svg id="sunIcon" class="w-5 h-5 hidden dark:block text-amber-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"/>
+          </svg>
+          <svg id="moonIcon" class="w-5 h-5 block dark:hidden text-slate-700" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"/>
+          </svg>
+        </button>
+
+        <!-- Mobile Menu Button -->
+        <button id="mobileMenuBtn" aria-label="Open Menu" class="md:hidden p-2 rounded-lg bg-slate-200/70 dark:bg-slate-800">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/>
+          </svg>
+        </button>
       </div>
-    </nav>
+    </div>
+
+    <!-- Mobile Nav Drawer -->
+    <div id="mobileMenu" class="hidden md:hidden border-t border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-950 px-4 py-4 space-y-3 text-sm font-medium">
+      <a href="#about" class="block hover:text-cyan-500">About</a>
+      <a href="#skills" class="block hover:text-cyan-500">Skills</a>
+      <a href="#experience" class="block hover:text-cyan-500">Experience</a>
+      <a href="#projects" class="block hover:text-cyan-500">Projects</a>
+      <a href="#education" class="block hover:text-cyan-500">Education</a>
+      <a href="#contact" class="block hover:text-cyan-500">Contact</a>
+    </div>
   </header>
 
-  <main>
-    <section class="hero container" id="home">
-      <div class="hero-copy">
-        <p class="eyebrow"><span class="status-dot"></span> OPEN TO OPPORTUNITIES · INDIA / REMOTE</p>
-        <h1>Building mobile<br><span>experiences</span> that<br>make an impact.</h1>
-        <p class="hero-text">Hi, I'm <strong>Vivek Kumar Chaudhary</strong> — a mobile application developer focused on Android and React Native, with a passion for building reliable, user-friendly applications.</p>
-        <div class="hero-actions">
-          <a class="button button-primary" href="#projects">Explore my work <span>↘</span></a>
-          <a class="button button-secondary" href="#contact">Get in touch</a>
-        </div>
-        <div class="hero-meta">
-          <div><strong>7+ years</strong><small>Android development</small></div>
-          <div><strong>3.5+ years</strong><small>React Native</small></div>
-          <div><strong>2014</strong><small>B.Tech · Computer Science</small></div>
-        </div>
-      </div>
-      <div class="hero-visual" aria-label="Developer profile graphic">
-        <div class="visual-card card-main">
-          <div class="card-top"><span class="window-dots">● ● ●</span><span>mobile.dev</span></div>
-          <div class="code-line"><i>01</i> <b>const</b> developer = {</div>
-          <div class="code-line indent"><i>02</i> name: <em>"Vivek"</em>,</div>
-          <div class="code-line indent"><i>03</i> focus: <em>"Mobile Apps"</em>,</div>
-          <div class="code-line indent"><i>04</i> stack: [</div>
-          <div class="code-line indent2"><i>05</i> <em>"Kotlin"</em>, <em>"Java"</em>,</div>
-          <div class="code-line indent2"><i>06</i> <em>"React Native"</em></div>
-          <div class="code-line indent"><i>07</i> ]</div>
-          <div class="code-line"><i>08</i> };</div>
-          <div class="code-footer"><span class="pulse"></span> Ready to build what's next</div>
-        </div>
-        <div class="floating-tag tag-android">Android <b>↗</b></div>
-        <div class="floating-tag tag-react">React Native <b>✳</b></div>
-        <div class="visual-orbit"></div>
-      </div>
-    </section>
+  <!-- Hero Section -->
+  <section id="home" class="relative overflow-hidden py-20 sm:py-28">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+      <span class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full text-xs font-semibold bg-cyan-500/10 text-cyan-600 dark:text-cyan-400 border border-cyan-500/20 mb-6">
+        <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
+        Open to Senior Mobile Engineer & Tech Lead Roles
+      </span>
 
-    <section class="section section-soft" id="about">
-      <div class="container two-col">
-        <div><p class="section-label">01 / ABOUT</p><h2>Engineering with<br><span>purpose.</span></h2></div>
-        <div class="about-copy">
-          <p class="lead">I turn product ideas and requirements into practical mobile experiences.</p>
-          <p>My experience spans native Android development with Java and Kotlin, as well as cross-platform mobile development using React Native. I enjoy working across the app lifecycle — from understanding requirements and integrating APIs to debugging, improving performance, and preparing releases.</p>
-          <p>I value clean, maintainable code, thoughtful collaboration, and solutions that work well for real users.</p>
-          <a class="text-link" href="#contact">Let's build something useful <span>↗</span></a>
+      <h1 class="text-4xl sm:text-6xl font-extrabold tracking-tight mb-4">
+        Hi, I'm <span class="bg-gradient-to-r from-cyan-500 via-indigo-500 to-emerald-500 bg-clip-text text-transparent">Vivek Kumar Chaudhary</span>
+      </h1>
+      <p class="text-lg sm:text-2xl font-medium text-slate-600 dark:text-slate-300 mb-6">
+        React Native & Android (Java / Kotlin) Mobile Application Developer
+      </p>
+      <p class="max-w-3xl mx-auto text-sm sm:text-base text-slate-600 dark:text-slate-400 leading-relaxed mb-0">
+        7+ years building scalable native Android apps and 3+ years delivering cross-platform React Native solutions across education, logistics, supply chain, and e-commerce—including RFID-integrated warehouse & library automation and custom native modules.
+      </p>
+    </div>
+  </section>
+
+  <!-- About / Summary & Core Strengths -->
+  <section id="about" class="py-16 bg-white dark:bg-slate-900/50 border-y border-slate-200 dark:border-slate-800/80">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+      <h2 class="text-3xl font-bold mb-8 text-center">Core Strengths</h2>
+      <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+        <div class="p-6 rounded-2xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+          <h3 class="font-bold text-lg text-cyan-600 dark:text-cyan-400 mb-2">React Native Architecture</h3>
+          <p class="text-sm text-slate-600 dark:text-slate-400">Cross-platform app architecture with TypeScript, Redux/Redux Toolkit, Hooks, and custom native module & bridge development.</p>
+        </div>
+        <div class="p-6 rounded-2xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+          <h3 class="font-bold text-lg text-emerald-600 dark:text-emerald-400 mb-2">Native Android Engineering</h3>
+          <p class="text-sm text-slate-600 dark:text-slate-400">Java & Kotlin, Android SDK, XML-based UI, MVVM/MVP architecture, BroadcastReceiver & background Service integrations.</p>
+        </div>
+        <div class="p-6 rounded-2xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+          <h3 class="font-bold text-lg text-indigo-600 dark:text-indigo-400 mb-2">RFID & Hardware Automation</h3>
+          <p class="text-sm text-slate-600 dark:text-slate-400">End-to-end barcode and RFID integration for enterprise library management and warehouse logistics automation.</p>
+        </div>
+        <div class="p-6 rounded-2xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+          <h3 class="font-bold text-lg text-cyan-600 dark:text-cyan-400 mb-2">CI/CD & Quality Gates</h3>
+          <p class="text-sm text-slate-600 dark:text-slate-400">Automated builds, SonarQube code-quality gates, and Android release bundle generation using GitLab CI/CD.</p>
+        </div>
+        <div class="p-6 rounded-2xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+          <h3 class="font-bold text-lg text-emerald-600 dark:text-emerald-400 mb-2">Performance & Debugging</h3>
+          <p class="text-sm text-slate-600 dark:text-slate-400">Memory leak debugging, API optimization, profiling with Android Profiler & Flipper, and thorough manual QA.</p>
+        </div>
+        <div class="p-6 rounded-2xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+          <h3 class="font-bold text-lg text-indigo-600 dark:text-indigo-400 mb-2">Mentorship & Delivery</h3>
+          <p class="text-sm text-slate-600 dark:text-slate-400">End-to-end Play Store & enterprise deployment, Agile collaboration, client communication, and mentoring junior developers.</p>
         </div>
       </div>
-    </section>
+    </div>
+  </section>
 
-    <section class="section container" id="skills">
-      <p class="section-label">02 / TOOLKIT</p>
-      <div class="section-heading"><h2>Skills &amp; <span>technologies</span></h2><p>Tools I use to bring mobile products to life.</p></div>
-      <div class="skill-grid">
-        <article class="skill-card"><div class="skill-icon">A</div><h3>Android Development</h3><p>Java · Kotlin · Android SDK · MVVM · Retrofit</p></article>
-        <article class="skill-card"><div class="skill-icon">R</div><h3>Cross-platform</h3><p>React Native · TypeScript · Mobile UI · API integration</p></article>
-        <article class="skill-card"><div class="skill-icon">API</div><h3>Architecture &amp; APIs</h3><p>REST APIs · JSON · App architecture · Debugging</p></article>
-        <article class="skill-card"><div class="skill-icon">⌘</div><h3>Tools &amp; Delivery</h3><p>Git · GitHub · Android Studio · VS Code · App releases</p></article>
-      </div>
-    </section>
-
-    <section class="section section-soft" id="projects">
-      <div class="container">
-        <p class="section-label">03 / SELECTED WORK</p>
-        <div class="section-heading"><h2>Projects I've <span>worked on</span></h2><p>A selection of mobile and product projects from my experience.</p></div>
-        <div class="project-grid">
-          <article class="project-card"><div class="project-art art-blue"><span>LS</span><small>DISCOVERY</small></div><div class="project-info"><div class="project-type">MOBILE APPLICATION</div><h3>LS Discovery</h3><p>Mobile application project in the library and information-services domain.</p><div class="chips"><span>Android</span><span>Mobile</span></div></div></article>
-          <article class="project-card"><div class="project-art art-violet"><span>LS</span><small>REMOTE</small></div><div class="project-info"><div class="project-type">MOBILE APPLICATION</div><h3>LS Remote</h3><p>Remote access-focused mobile application within the LS product suite.</p><div class="chips"><span>Android</span><span>APIs</span></div></div></article>
-          <article class="project-card"><div class="project-art art-teal"><span>LS</span><small>SEARCH</small></div><div class="project-info"><div class="project-type">SEARCH EXPERIENCE</div><h3>LS Search</h3><p>Search-oriented application project for discovering digital and library resources.</p><div class="chips"><span>Android</span><span>Search</span></div></div></article>
-          <article class="project-card"><div class="project-art art-orange"><span>TX</span><small>CRM</small></div><div class="project-info"><div class="project-type">CRM APPLICATION</div><h3>TargetX CRM</h3><p>CRM mobile-app work supporting lead and customer-facing workflows.</p><div class="chips"><span>React Native</span><span>CRM</span></div></div></article>
-          <article class="project-card"><div class="project-art art-navy"><span>SY</span><small>SYMPHONY X</small></div><div class="project-info"><div class="project-type">MOBILE APPLICATION</div><h3>Symphony X</h3><p>Mobile application project delivered as part of professional product work.</p><div class="chips"><span>Mobile</span><span>Development</span></div></div></article>
-          <article class="project-card"><div class="project-art art-pink"><span>SC</span><small>SCOOPCAB</small></div><div class="project-info"><div class="project-type">MAPS &amp; MOBILITY</div><h3>ScoopCab</h3><p>Maps-related mobile application project.</p><div class="chips"><span>Mobile</span><span>Maps</span></div></div></article>
+  <!-- Technical Skills -->
+  <section id="skills" class="py-16">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+      <h2 class="text-3xl font-bold mb-10 text-center">Technical Skills</h2>
+      <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+        <div class="p-6 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm">
+          <h3 class="font-semibold text-base mb-4 text-cyan-600 dark:text-cyan-400">React Native</h3>
+          <div class="flex flex-wrap gap-2">
+            <span class="px-3 py-1 text-xs rounded-full bg-slate-100 dark:bg-slate-800">React Native</span>
+            <span class="px-3 py-1 text-xs rounded-full bg-slate-100 dark:bg-slate-800">TypeScript</span>
+            <span class="px-3 py-1 text-xs rounded-full bg-slate-100 dark:bg-slate-800">Redux / Toolkit</span>
+            <span class="px-3 py-1 text-xs rounded-full bg-slate-100 dark:bg-slate-800">Hooks</span>
+            <span class="px-3 py-1 text-xs rounded-full bg-slate-100 dark:bg-slate-800">Axios</span>
+            <span class="px-3 py-1 text-xs rounded-full bg-slate-100 dark:bg-slate-800">AsyncStorage</span>
+            <span class="px-3 py-1 text-xs rounded-full bg-slate-100 dark:bg-slate-800">Native Modules & Bridge</span>
+          </div>
         </div>
-        <p class="project-note">Project descriptions are intentionally brief; we can add verified features, screenshots, and live links once you share them.</p>
-      </div>
-    </section>
 
-    <section class="section container" id="experience">
-      <p class="section-label">04 / EXPERIENCE</p>
-      <div class="section-heading"><h2>Experience that <span>moves products forward</span></h2><p>Mobile development across native and cross-platform environments.</p></div>
-      <div class="experience-box">
-        <div class="experience-number">7<span>+</span></div>
-        <div><h3>Years in Android development</h3><p>Hands-on experience with Java, Kotlin, Android application development, MVVM, API integration, debugging, and release workflows.</p></div>
-      </div>
-      <div class="experience-box">
-        <div class="experience-number">3.5<span>+</span></div>
-        <div><h3>Years in React Native</h3><p>Experience working on cross-platform mobile applications, TypeScript, UI implementation, issue resolution, API integration, and app publishing workflows.</p></div>
-      </div>
-      <div class="education-line"><span>EDUCATION</span><strong>B.Tech, Computer Science</strong><small>Graduated 2014</small></div>
-    </section>
-
-    <section class="contact-section" id="contact">
-      <div class="container contact-inner">
-        <p class="section-label">05 / CONTACT</p>
-        <h2>Have a project or<br>opportunity in mind?</h2>
-        <p>I'm open to discussing Android, React Native, and mobile application development opportunities.</p>
-        <div class="contact-actions">
-         <a class="button button-white" href="mailto:vkchaudhary0@gmail.com"> Email me ↗</a>
-          <a class="button button-outline" href="https://www.linkedin.com/in/vivek-chaudhary-91322998/" target="_blank" rel="noreferrer">LinkedIn ↗</a>
-          <a class="button button-outline" href="tel:+918287886218" class="button"> 📞 Call Me </a>
-          <a class="button button-outline" href="https://wa.me/918287886218" target="_blank" rel="noopener noreferrer" class="button">💬 WhatsApp Me </a>
-         
+        <div class="p-6 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm">
+          <h3 class="font-semibold text-base mb-4 text-emerald-600 dark:text-emerald-400">Android Native</h3>
+          <div class="flex flex-wrap gap-2">
+            <span class="px-3 py-1 text-xs rounded-full bg-slate-100 dark:bg-slate-800">Java</span>
+            <span class="px-3 py-1 text-xs rounded-full bg-slate-100 dark:bg-slate-800">Kotlin</span>
+            <span class="px-3 py-1 text-xs rounded-full bg-slate-100 dark:bg-slate-800">Android SDK</span>
+            <span class="px-3 py-1 text-xs rounded-full bg-slate-100 dark:bg-slate-800">XML Layouts</span>
+            <span class="px-3 py-1 text-xs rounded-full bg-slate-100 dark:bg-slate-800">SharedPreferences</span>
+            <span class="px-3 py-1 text-xs rounded-full bg-slate-100 dark:bg-slate-800">Retrofit</span>
+            <span class="px-3 py-1 text-xs rounded-full bg-slate-100 dark:bg-slate-800">BroadcastReceiver</span>
+          </div>
         </div>
-        <small class="contact-hint">Replace the placeholder email and profile links with your actual contact details before publishing.</small>
-      </div>
-    </section>
-  </main>
 
-  <footer class="footer"><div class="container"><span>© <span id="year"></span> Vivek Kumar Chaudhary</span><span>Designed for clarity. Built for the next opportunity.</span><a href="#home">Back to top ↑</a></div></footer>
-  <script src="script.js"></script>
+        <div class="p-6 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm">
+          <h3 class="font-semibold text-base mb-4 text-indigo-600 dark:text-indigo-400">Frameworks & Tools</h3>
+          <div class="flex flex-wrap gap-2">
+            <span class="px-3 py-1 text-xs rounded-full bg-slate-100 dark:bg-slate-800">Firebase</span>
+            <span class="px-3 py-1 text-xs rounded-full bg-slate-100 dark:bg-slate-800">OneSignal</span>
+            <span class="px-3 py-1 text-xs rounded-full bg-slate-100 dark:bg-slate-800">Postman</span>
+            <span class="px-3 py-1 text-xs rounded-full bg-slate-100 dark:bg-slate-800">Git</span>
+            <span class="px-3 py-1 text-xs rounded-full bg-slate-100 dark:bg-slate-800">GitLab CI/CD</span>
+            <span class="px-3 py-1 text-xs rounded-full bg-slate-100 dark:bg-slate-800">SonarQube</span>
+          </div>
+        </div>
+
+        <div class="p-6 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm">
+          <h3 class="font-semibold text-base mb-4 text-cyan-600 dark:text-cyan-400">Testing & Profiling</h3>
+          <div class="flex flex-wrap gap-2">
+            <span class="px-3 py-1 text-xs rounded-full bg-slate-100 dark:bg-slate-800">Manual / Functional QA</span>
+            <span class="px-3 py-1 text-xs rounded-full bg-slate-100 dark:bg-slate-800">Debugging</span>
+            <span class="px-3 py-1 text-xs rounded-full bg-slate-100 dark:bg-slate-800">Android Profiler</span>
+            <span class="px-3 py-1 text-xs rounded-full bg-slate-100 dark:bg-slate-800">Flipper</span>
+          </div>
+        </div>
+
+        <div class="p-6 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm">
+          <h3 class="font-semibold text-base mb-4 text-emerald-600 dark:text-emerald-400">Databases & APIs</h3>
+          <div class="flex flex-wrap gap-2">
+            <span class="px-3 py-1 text-xs rounded-full bg-slate-100 dark:bg-slate-800">SQL / SQLite</span>
+            <span class="px-3 py-1 text-xs rounded-full bg-slate-100 dark:bg-slate-800">JSON Parsing</span>
+            <span class="px-3 py-1 text-xs rounded-full bg-slate-100 dark:bg-slate-800">REST / SOAP APIs</span>
+            <span class="px-3 py-1 text-xs rounded-full bg-slate-100 dark:bg-slate-800">Google Maps API</span>
+          </div>
+        </div>
+
+        <div class="p-6 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm">
+          <h3 class="font-semibold text-base mb-4 text-indigo-600 dark:text-indigo-400">Architecture & Design</h3>
+          <div class="flex flex-wrap gap-2">
+            <span class="px-3 py-1 text-xs rounded-full bg-slate-100 dark:bg-slate-800">MVVM</span>
+            <span class="px-3 py-1 text-xs rounded-full bg-slate-100 dark:bg-slate-800">MVP</span>
+            <span class="px-3 py-1 text-xs rounded-full bg-slate-100 dark:bg-slate-800">Clean Architecture</span>
+            <span class="px-3 py-1 text-xs rounded-full bg-slate-100 dark:bg-slate-800">ConstraintLayout</span>
+            <span class="px-3 py-1 text-xs rounded-full bg-slate-100 dark:bg-slate-800">Custom UI</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Experience Timeline -->
+  <section id="experience" class="py-16 bg-white dark:bg-slate-900/50 border-y border-slate-200 dark:border-slate-800/80">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+      <h2 class="text-3xl font-bold mb-12 text-center">Professional Experience</h2>
+      <div class="relative border-l-2 border-cyan-500/40 pl-8 space-y-10">
+
+        <div class="relative">
+          <span class="absolute -left-[41px] top-1 w-4 h-4 rounded-full bg-cyan-500 border-4 border-white dark:border-slate-950"></span>
+          <div class="flex flex-wrap items-baseline justify-between gap-2 mb-1">
+            <h3 class="text-xl font-bold">Mobile Engineer — Libsys Ltd</h3>
+            <span class="text-xs font-semibold px-3 py-1 rounded-full bg-cyan-500/10 text-cyan-600 dark:text-cyan-400">Aug 2022 – Feb 2026</span>
+          </div>
+          <p class="text-xs font-medium text-slate-500 dark:text-slate-400 mb-3">React Native • Kotlin • Java</p>
+          <ul class="list-disc list-inside text-sm text-slate-600 dark:text-slate-300 space-y-1.5">
+            <li>Led development of multiple education and library management mobile apps primarily using React Native.</li>
+            <li>Built a custom native Android module (BroadcastReceiver-based) to detect incoming calls in background/killed app states and trigger CRM lead-creation flows.</li>
+            <li>Integrated RFID-based automation for libraries and warehouses within React Native and native Android modules.</li>
+            <li>Delivered scalable apps including TargetX CRM, LSDiscovery, and LSA.</li>
+            <li>Set up GitLab CI/CD pipelines with automated builds, SonarQube code-quality gates, and Android release bundle generation.</li>
+            <li>Conducted thorough manual testing and debugging across devices/OS versions to improve release stability.</li>
+          </ul>
+        </div>
+
+        <div class="relative">
+          <span class="absolute -left-[41px] top-1 w-4 h-4 rounded-full bg-emerald-500 border-4 border-white dark:border-slate-950"></span>
+          <div class="flex flex-wrap items-baseline justify-between gap-2 mb-1">
+            <h3 class="text-xl font-bold">Android Developer — Bar Code India Ltd</h3>
+            <span class="text-xs font-semibold px-3 py-1 rounded-full bg-emerald-500/10 text-emerald-600 dark:text-emerald-400">Oct 2021 – Aug 2022</span>
+          </div>
+          <ul class="list-disc list-inside text-sm text-slate-600 dark:text-slate-300 space-y-1.5 mt-2">
+            <li>Developed enterprise warehouse automation apps using native Android (Java/Kotlin).</li>
+            <li>Implemented barcode & RFID scanning for logistics operations.</li>
+            <li>Optimized performance and reduced API response times through profiling and debugging.</li>
+          </ul>
+        </div>
+
+        <div class="relative">
+          <span class="absolute -left-[41px] top-1 w-4 h-4 rounded-full bg-indigo-500 border-4 border-white dark:border-slate-950"></span>
+          <div class="flex flex-wrap items-baseline justify-between gap-2 mb-1">
+            <h3 class="text-xl font-bold">Android Developer — Acwits Solution LLP</h3>
+            <span class="text-xs font-semibold px-3 py-1 rounded-full bg-indigo-500/10 text-indigo-600 dark:text-indigo-400">Nov 2018 – Sept 2021</span>
+          </div>
+          <ul class="list-disc list-inside text-sm text-slate-600 dark:text-slate-300 space-y-1.5 mt-2">
+            <li>Built B2C native Android apps spanning e-commerce, cab booking, and water delivery.</li>
+            <li>Integrated Firebase, push notifications (OneSignal), and payment gateways.</li>
+            <li>Mentored junior developers and coordinated client requirement sessions.</li>
+          </ul>
+        </div>
+
+        <div class="relative">
+          <span class="absolute -left-[41px] top-1 w-4 h-4 rounded-full bg-slate-400 border-4 border-white dark:border-slate-950"></span>
+          <div class="flex flex-wrap items-baseline justify-between gap-2 mb-1">
+            <h3 class="text-lg font-bold">Android Developer — Magic Bunch Media Zone</h3>
+            <span class="text-xs font-semibold px-3 py-1 rounded-full bg-slate-200 dark:bg-slate-800 text-slate-700 dark:text-slate-300">Sept 2018 – Nov 2018</span>
+          </div>
+          <p class="text-sm text-slate-600 dark:text-slate-400 mt-1">Worked on media-based mobile app prototypes (company shutdown).</p>
+        </div>
+
+        <div class="relative">
+          <span class="absolute -left-[41px] top-1 w-4 h-4 rounded-full bg-slate-400 border-4 border-white dark:border-slate-950"></span>
+          <div class="flex flex-wrap items-baseline justify-between gap-2 mb-1">
+            <h3 class="text-lg font-bold">.NET Trainer — Kasy Learning Pvt Ltd</h3>
+            <span class="text-xs font-semibold px-3 py-1 rounded-full bg-slate-200 dark:bg-slate-800 text-slate-700 dark:text-slate-300">May 2017 – Sept 2017</span>
+          </div>
+          <p class="text-sm text-slate-600 dark:text-slate-400 mt-1">Conducted training for engineering students in .NET technologies.</p>
+        </div>
+
+        <div class="relative">
+          <span class="absolute -left-[41px] top-1 w-4 h-4 rounded-full bg-slate-400 border-4 border-white dark:border-slate-950"></span>
+          <div class="flex flex-wrap items-baseline justify-between gap-2 mb-1">
+            <h3 class="text-lg font-bold">Customer Support Executive — HCL Noida</h3>
+            <span class="text-xs font-semibold px-3 py-1 rounded-full bg-slate-200 dark:bg-slate-800 text-slate-700 dark:text-slate-300">Jan 2015 – Jan 2016</span>
+          </div>
+          <p class="text-sm text-slate-600 dark:text-slate-400 mt-1">Managed backend processes for customer complaints and coordinated cross-department resolution.</p>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- Key Projects with Filter -->
+  <section id="projects" class="py-16">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center mb-10">
+        <h2 class="text-3xl font-bold mb-4">Key Projects</h2>
+        <div class="inline-flex rounded-xl p-1 bg-slate-200/80 dark:bg-slate-900 border border-slate-300 dark:border-slate-800">
+          <button data-filter="all" class="filter-btn active px-4 py-1.5 rounded-lg text-sm font-medium bg-white dark:bg-cyan-600 text-slate-900 dark:text-white shadow-sm transition">All</button>
+          <button data-filter="rn" class="filter-btn px-4 py-1.5 rounded-lg text-sm font-medium text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white transition">React Native</button>
+          <button data-filter="android" class="filter-btn px-4 py-1.5 rounded-lg text-sm font-medium text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white transition">Native Android</button>
+        </div>
+      </div>
+
+      <div id="projectsGrid" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+        <!-- React Native -->
+        <div class="project-card p-6 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800" data-category="rn">
+          <span class="text-xs font-semibold text-cyan-600 dark:text-cyan-400">React Native</span>
+          <h3 class="text-lg font-bold mt-1 mb-2">TargetX CRM</h3>
+          <p class="text-sm text-slate-600 dark:text-slate-400">Online student admission process with custom BroadcastReceiver native module for incoming call lead capture.</p>
+        </div>
+        <div class="project-card p-6 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800" data-category="rn">
+          <span class="text-xs font-semibold text-cyan-600 dark:text-cyan-400">React Native</span>
+          <h3 class="text-lg font-bold mt-1 mb-2">LSDiscovery</h3>
+          <p class="text-sm text-slate-600 dark:text-slate-400">Library book search and new arrivals discovery app for educational institutions.</p>
+        </div>
+        <div class="project-card p-6 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800" data-category="rn">
+          <span class="text-xs font-semibold text-cyan-600 dark:text-cyan-400">React Native</span>
+          <h3 class="text-lg font-bold mt-1 mb-2">LSA</h3>
+          <p class="text-sm text-slate-600 dark:text-slate-400">College process management platform covering timetables, payments, and student workflows.</p>
+        </div>
+        <div class="project-card p-6 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800" data-category="rn">
+          <span class="text-xs font-semibold text-cyan-600 dark:text-cyan-400">React Native</span>
+          <h3 class="text-lg font-bold mt-1 mb-2">LSRemote / LSRemoteAdvance</h3>
+          <p class="text-sm text-slate-600 dark:text-slate-400">Lite & advanced remote library discovery applications.</p>
+        </div>
+        <div class="project-card p-6 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800" data-category="rn">
+          <span class="text-xs font-semibold text-cyan-600 dark:text-cyan-400">React Native</span>
+          <h3 class="text-lg font-bold mt-1 mb-2">Coop Cab / Coop Cab Driver</h3>
+          <p class="text-sm text-slate-600 dark:text-slate-400">Dual rider and driver ride-booking mobile applications.</p>
+        </div>
+        <div class="project-card p-6 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800" data-category="rn">
+          <span class="text-xs font-semibold text-cyan-600 dark:text-cyan-400">React Native</span>
+          <h3 class="text-lg font-bold mt-1 mb-2">MyBoond</h3>
+          <p class="text-sm text-slate-600 dark:text-slate-400">On-demand water delivery mobile application.</p>
+        </div>
+
+        <!-- Native Android -->
+        <div class="project-card p-6 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800" data-category="android">
+          <span class="text-xs font-semibold text-emerald-600 dark:text-emerald-400">Native Android</span>
+          <h3 class="text-lg font-bold mt-1 mb-2">LSMart</h3>
+          <p class="text-sm text-slate-600 dark:text-slate-400">RFID-based library management system for automated book tracking.</p>
+        </div>
+        <div class="project-card p-6 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800" data-category="android">
+          <span class="text-xs font-semibold text-emerald-600 dark:text-emerald-400">Native Android</span>
+          <h3 class="text-lg font-bold mt-1 mb-2">SRF</h3>
+          <p class="text-sm text-slate-600 dark:text-slate-400">RFID warehouse automation handling loading and dispatch workflows.</p>
+        </div>
+        <div class="project-card p-6 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800" data-category="android">
+          <span class="text-xs font-semibold text-emerald-600 dark:text-emerald-400">Native Android</span>
+          <h3 class="text-lg font-bold mt-1 mb-2">TATA Power</h3>
+          <p class="text-sm text-slate-600 dark:text-slate-400">RFID warehouse automation covering JRF and lab inventory workflows.</p>
+        </div>
+        <div class="project-card p-6 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800" data-category="android">
+          <span class="text-xs font-semibold text-emerald-600 dark:text-emerald-400">Native Android</span>
+          <h3 class="text-lg font-bold mt-1 mb-2">Fine Organic</h3>
+          <p class="text-sm text-slate-600 dark:text-slate-400">Automated warehouse handling and logistics tracking app.</p>
+        </div>
+        <div class="project-card p-6 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800" data-category="android">
+          <span class="text-xs font-semibold text-emerald-600 dark:text-emerald-400">Native Android</span>
+          <h3 class="text-lg font-bold mt-1 mb-2">Somic ZF</h3>
+          <p class="text-sm text-slate-600 dark:text-slate-400">RFID warehouse solution for picking and production line operations.</p>
+        </div>
+        <div class="project-card p-6 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800" data-category="android">
+          <span class="text-xs font-semibold text-emerald-600 dark:text-emerald-400">Native Android</span>
+          <h3 class="text-lg font-bold mt-1 mb-2">TVS Lucas</h3>
+          <p class="text-sm text-slate-600 dark:text-slate-400">Warehouse RFID solution managing binning and dispatch workflows.</p>
+        </div>
+        <div class="project-card p-6 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800" data-category="android">
+          <span class="text-xs font-semibold text-emerald-600 dark:text-emerald-400">Native Android</span>
+          <h3 class="text-lg font-bold mt-1 mb-2">Dubai King</h3>
+          <p class="text-sm text-slate-600 dark:text-slate-400">Interactive coin and game management system app.</p>
+        </div>
+        <div class="project-card p-6 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800" data-category="android">
+          <span class="text-xs font-semibold text-emerald-600 dark:text-emerald-400">Native Android</span>
+          <h3 class="text-lg font-bold mt-1 mb-2">JJMart</h3>
+          <p class="text-sm text-slate-600 dark:text-slate-400">B2C e-commerce grocery delivery Android application.</p>
+        </div>
+        <div class="project-card p-6 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800" data-category="android">
+          <span class="text-xs font-semibold text-emerald-600 dark:text-emerald-400">Native Android</span>
+          <h3 class="text-lg font-bold mt-1 mb-2">Future Forward</h3>
+          <p class="text-sm text-slate-600 dark:text-slate-400">Camera & accessories e-commerce Android app.</p>
+        </div>
+        <div class="project-card p-6 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800" data-category="android">
+          <span class="text-xs font-semibold text-emerald-600 dark:text-emerald-400">Native Android</span>
+          <h3 class="text-lg font-bold mt-1 mb-2">Singla's Seat Info App</h3>
+          <p class="text-sm text-slate-600 dark:text-slate-400">Restaurant seat booking and table management system.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Education & Certifications -->
+  <section id="education" class="py-16 bg-white dark:bg-slate-900/50 border-y border-slate-200 dark:border-slate-800/80">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 grid md:grid-cols-2 gap-10">
+      <div>
+        <h2 class="text-2xl font-bold mb-6">Education</h2>
+        <div class="space-y-4">
+          <div class="p-5 rounded-2xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+            <h3 class="font-bold">B.Tech (Computer Science)</h3>
+            <p class="text-sm text-slate-600 dark:text-slate-400">Mahatma Gandhi Mission College of Engg. & Tech, Noida (2009–2014)</p>
+            <p class="text-xs text-cyan-600 dark:text-cyan-400 mt-1">Project: Bluetooth Based Smart Sensor Network</p>
+          </div>
+          <div class="p-5 rounded-2xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+            <h3 class="font-bold">Intermediate (Science)</h3>
+            <p class="text-sm text-slate-600 dark:text-slate-400">G.T.B Public School (CBSE, 2008)</p>
+          </div>
+          <div class="p-5 rounded-2xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+            <h3 class="font-bold">High School</h3>
+            <p class="text-sm text-slate-600 dark:text-slate-400">St James School (ICSE, 2006)</p>
+          </div>
+        </div>
+      </div>
+
+      <div>
+        <h2 class="text-2xl font-bold mb-6">Certifications & Achievements</h2>
+        <div class="space-y-4">
+          <div class="p-5 rounded-2xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+            <h3 class="font-bold">Ducat — Android Trainee</h3>
+            <p class="text-sm text-slate-600 dark:text-slate-400">Jan 2018 – Aug 2018</p>
+          </div>
+          <div class="p-5 rounded-2xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+            <ul class="list-disc list-inside text-sm text-slate-600 dark:text-slate-300 space-y-2">
+              <li>Attended GrapeCity Seminar</li>
+              <li>Successfully participated in Code-A-Thon</li>
+              <li>Certificate of Appreciation in Cultural Event</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact / Footer Section with 4 Action Buttons -->
+  <footer id="contact" class="py-16">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+      <h2 class="text-3xl font-bold mb-3">Let's Connect</h2>
+      <p class="text-sm sm:text-base text-slate-600 dark:text-slate-400 mb-8">
+        Reach out directly via your preferred channel below.
+      </p>
+
+      <div class="flex flex-wrap items-center justify-center gap-4 mb-12">
+        <a href="mailto:vkchaudhary0@gmail.com" aria-label="Send Email"
+           class="inline-flex items-center gap-2.5 px-6 py-3 rounded-xl font-semibold text-sm bg-indigo-600 hover:bg-indigo-500 text-white shadow-lg shadow-indigo-500/25 transition">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/>
+          </svg>
+          Email
+        </a>
+
+        <a href="tel:+918287886218" aria-label="Call Now"
+           class="inline-flex items-center gap-2.5 px-6 py-3 rounded-xl font-semibold text-sm bg-cyan-600 hover:bg-cyan-500 text-white shadow-lg shadow-cyan-500/25 transition">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"/>
+          </svg>
+          Call
+        </a>
+
+        <a href="https://www.linkedin.com/in/vivek-chaudhary-91322998/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn Profile"
+           class="inline-flex items-center gap-2.5 px-6 py-3 rounded-xl font-semibold text-sm bg-[#0A66C2] hover:bg-[#004182] text-white shadow-lg shadow-blue-500/25 transition">
+          <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24">
+            <path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"/>
+          </svg>
+          LinkedIn
+        </a>
+
+        <a href="https://wa.me/918287886218" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp Chat"
+           class="inline-flex items-center gap-2.5 px-6 py-3 rounded-xl font-semibold text-sm bg-emerald-600 hover:bg-emerald-500 text-white shadow-lg shadow-emerald-500/25 transition">
+          <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24">
+            <path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946.003-6.556 5.338-11.891 11.893-11.891 3.181.001 6.167 1.24 8.413 3.488 2.245 2.248 3.481 5.236 3.48 8.414-.003 6.557-5.338 11.892-11.893 11.892-1.99-.001-3.951-.5-5.688-1.448l-6.305 1.654zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884-.001 2.225.651 3.891 1.746 5.634l-.999 3.648 3.742-.981z"/>
+          </svg>
+          WhatsApp
+        </a>
+      </div>
+
+      <p class="text-xs text-slate-500 dark:text-slate-500">
+        © 2026 Vivek Kumar Chaudhary. Built for GitHub Pages.
+      </p>
+    </div>
+  </footer>
+
+  <script>
+    // Dark / Light Mode Toggle
+    const themeToggle = document.getElementById('themeToggle');
+    const html = document.documentElement;
+    if (localStorage.getItem('theme') === 'light') {
+      html.classList.remove('dark');
+    }
+    themeToggle.addEventListener('click', () => {
+      html.classList.toggle('dark');
+      localStorage.setItem('theme', html.classList.contains('dark') ? 'dark' : 'light');
+    });
+
+    // Mobile Menu Toggle
+    const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+    const mobileMenu = document.getElementById('mobileMenu');
+    mobileMenuBtn.addEventListener('click', () => {
+      mobileMenu.classList.toggle('hidden');
+    });
+    mobileMenu.querySelectorAll('a').forEach(link => {
+      link.addEventListener('click', () => mobileMenu.classList.add('hidden'));
+    });
+
+    // Project Filters
+    const filterBtns = document.querySelectorAll('.filter-btn');
+    const projectCards = document.querySelectorAll('.project-card');
+    filterBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        filterBtns.forEach(b => {
+          b.classList.remove('bg-white', 'dark:bg-cyan-600', 'text-slate-900', 'dark:text-white', 'shadow-sm');
+          b.classList.add('text-slate-600', 'dark:text-slate-400');
+        });
+        btn.classList.add('bg-white', 'dark:bg-cyan-600', 'text-slate-900', 'dark:text-white', 'shadow-sm');
+        btn.classList.remove('text-slate-600', 'dark:text-slate-400');
+
+        const filter = btn.dataset.filter;
+        projectCards.forEach(card => {
+          if (filter === 'all' || card.dataset.category === filter) {
+            card.classList.remove('hidden');
+          } else {
+            card.classList.add('hidden');
+          }
+        });
+      });
+    });
+  </script>
 </body>
 </html>

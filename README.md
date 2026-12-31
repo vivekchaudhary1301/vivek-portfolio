@@ -1,17 +1,17 @@
 # Vivek Kumar Chaudhary — Portfolio
 
-A responsive, professional-light, one-page developer portfolio.
+Personal portfolio website for **Vivek Kumar Chaudhary**, React Native & Android (Java / Kotlin) Mobile Application Developer.
 
-## Preview locally
-1. Extract the ZIP.
-2. Open `index.html` in a browser.
+## Features
+- Responsive design built with Tailwind CSS
+- Dark / Light mode toggle (remembers user preference)
+- Interactive project filtering (All, React Native, Native Android)
+- Vertical experience timeline
+- 4 direct contact action buttons (**Email**, **Call**, **LinkedIn**, **WhatsApp**) without displaying raw contact details or physical address
 
-## Before publishing
-Replace:
-- `YOUR_EMAIL@example.com` with your real email.
-- LinkedIn and GitHub placeholder URLs with your profiles.
-- Add your resume PDF and update the Resume section if you want a download button.
-- Confirm project descriptions and add screenshots/live links where available.
-
-## Deploy
-You can deploy this static site to Netlify by dragging the extracted folder into Netlify Drop, or connect the folder's GitHub repository.
+## How to Deploy on GitHub Pages
+1. Create a new repository on GitHub (e.g., `portfolio` or `<your-username>.github.io`).
+2. Extract this ZIP and upload `index.html` and `README.md` to the repository root.
+3. Go to **Settings** → **Pages**.
+4. Under **Source**, select `Deploy from a branch`, choose `main` branch and `/ (root)` folder, then click **Save**.
+5. Your live portfolio URL will appear in a minute!
